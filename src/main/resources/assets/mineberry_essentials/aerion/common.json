@@ -13,11 +13,12 @@
     "howdy"
    ],
    "answers": [
-    "Hey! What do you want to know?",
-    "Hi there. Ask me anything about {server}.",
-    "Hey, what's up?",
-    "Yo! Need something?"
-   ]
+    "Hey! Good to see you. What do you need?",
+    "Hi! Ask me anything about {server}.",
+    "Hey there, what's up?",
+    "Yo! Need a hand with something?"
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -27,7 +28,8 @@
    "answers": [
     "Morning! What can I do for you?",
     "Morning. Ask away."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -37,7 +39,8 @@
    "answers": [
     "Afternoon! What do you need?",
     "Hey, good afternoon. What's up?"
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -47,7 +50,8 @@
    "answers": [
     "Evening! What can I help with?",
     "Hey, good evening."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -58,7 +62,8 @@
    "answers": [
     "Night! See you around.",
     "Sleep well."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -71,13 +76,17 @@
     "whats up",
     "wassup",
     "what up",
-    "hru"
+    "hru",
+    "how is your day",
+    "hows your day",
+    "how is your day going"
    ],
    "answers": [
-    "Doing fine, thanks. You?",
-    "All good here. What's up with you?",
-    "Can't complain. What can I help with?"
-   ]
+    "Doing great, thanks for asking. What can I help with?",
+    "All good on my end. What's up with you?",
+    "Can't complain. What do you need?"
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -88,11 +97,12 @@
     "thank u"
    ],
    "answers": [
-    "No problem!",
-    "Anytime.",
+    "Anytime!",
+    "No problem at all.",
     "You're welcome!",
     "Glad it helped."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -108,9 +118,10 @@
    ],
    "answers": [
     "See you in game!",
-    "Later!",
-    "Take care, see you around."
-   ]
+    "Take care!",
+    "Later! Come back if you need anything."
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -196,7 +207,8 @@
    "answers": [
     "Yep, I'm here.",
     "Right here. What's up?"
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -204,7 +216,8 @@
     "what is your age",
     "whats your age"
    ],
-   "answer": "Pretty new. I showed up with MineBerry Essentials 1.8.0."
+   "answer": "Pretty new. I showed up with MineBerry Essentials 1.8.0.",
+   "chatter": true
   },
   {
    "keywords": [
@@ -212,7 +225,8 @@
     "where do you live",
     "where are you"
    ],
-   "answer": "Inside your game, in the Control Center. It's cozy."
+   "answer": "Inside your game, in the Control Center. It's cozy.",
+   "chatter": true
   },
   {
    "keywords": [
@@ -221,7 +235,8 @@
     "do you play",
     "can you play"
    ],
-   "answer": "I live inside the mod, so sort of. I can't actually play though."
+   "answer": "I live inside the mod, so sort of. I can't actually play though.",
+   "chatter": true
   },
   {
    "keywords": [
@@ -258,7 +273,8 @@
     "What do you call a Minecraft player who never finishes? A work in progress.",
     "Why did the player bring a ladder to the nether? To get to the next level.",
     "I told a creeper a joke. It blew up. Tough crowd."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -269,7 +285,8 @@
    "answers": [
     "Same. Ask me what a random thing gets you punished for, see if you knew.",
     "Go grind something. Or try me on a punishment, some of them are longer than you'd think."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -286,7 +303,8 @@
     "Ha.",
     "Ha, yeah.",
     "Glad you liked that."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -306,11 +324,11 @@
     "ight"
    ],
    "answers": [
-    "Cool.",
-    "Alright. Anything else?",
-    "Got it.",
-    "Nice."
-   ]
+    "Cool. Anything else?",
+    "Alright, I'm here.",
+    "Got it. What next?"
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -323,7 +341,8 @@
    "answers": [
     "Alright. What do you want to know?",
     "Okay, go ahead."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -335,7 +354,8 @@
    "answers": [
     "Okay. I'm here if you need anything.",
     "Alright, no worries."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -345,9 +365,10 @@
     "whoops"
    ],
    "answers": [
-    "No worries.",
-    "All good."
-   ]
+    "No worries at all.",
+    "All good, don't sweat it."
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -366,10 +387,11 @@
     "very helpful"
    ],
    "answers": [
-    "Thanks, appreciate it.",
-    "Aw, thanks.",
-    "Thanks! What else you got?"
-   ]
+    "Thanks, that means a lot.",
+    "Aw, thanks! What else can I do for you?",
+    "Appreciate it. Ask away!"
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -388,9 +410,11 @@
     "useless bot"
    ],
    "answers": [
-    "Fair, I don't know everything. Tell me what you were after and I'll try again.",
-    "Ouch. I only know what's in my guide, but I'll give it another go. What do you need?"
-   ]
+    "Fair enough. Tell me what you were after and I'll try to do better.",
+    "Ouch. I only know what's in my guide, but I'll give it another go. What do you need?",
+    "Noted. I'll keep it useful instead of clever."
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -425,7 +449,8 @@
     "Do I like you? You've asked me something other than 'price' twice, so you're ahead of most.",
     "My crush is whoever reads the rules before asking. Be that person.",
     "I love everyone equally, except people who ask for free rank."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -452,7 +477,8 @@
     "I'm a girl. She/her. Bot, but a girl bot.",
     "She/her. I picked it myself, which is more than a creeper can say.",
     "Girl. She/her. Don't worry, I won't hold it against you if you forget."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -475,7 +501,8 @@
     "Sentence: being adorable, 1 week. Served in the Discord. Bring snacks.",
     "That falls under rule 0.0, Excessive Cuteness. Punishment: I'm legally required to say 'aww'.",
     "Not a bannable offence, but staff may ask you to share the secret."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -511,7 +538,8 @@
     "Cuddles are not in my feature list. Compass, waypoints and store prices are. Pick one.",
     "My cuddle module is still in development, estimated release: never. Can I help with something else?",
     "Sorry, I can't leave this tab. A hug through the screen is the best I can do. *hug* Anything about {server} I can look up?"
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -546,7 +574,8 @@
     "Aww. I'm a guide with a lot of feelings about chests, but let's keep it professional. What do you want to know?",
     "Honey? That's a bee item. I'm Aerion. But I'm listening, go on.",
     "That's sweet, but my heart belongs to the /rules page. Ask me something and I'll be your favourite guide."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -583,7 +612,8 @@
     "Aww, thanks. That's the nicest thing anyone has said to me today, and it was only slightly preceded by 'free rank'.",
     "You're making me glow. Must be the Liquid Glass theme. What can I help you with?",
     "Flattery works on me a little. Ask me anything about {server} and I'll try extra hard."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -598,7 +628,8 @@
     "I don't sleep, eat or get tired. I do get a little emotional when someone asks the same question for the ninth time.",
     "No body, no snacks, no sleep. Just a jar and a dream.",
     "Feelings? A few. Mostly about people who leave without saying thanks."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -617,7 +648,8 @@
     "I'm a text box. A very attractive text box, but still a text box.",
     "Picture the most helpful rectangle you've ever seen. That's me.",
     "Cute? I'm a few hundred kilobytes of JSON. But thank you, I'll tell the other kilobytes."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -631,7 +663,8 @@
     "Smarter than a villager, yes. They still sell me nothing for an emerald and a dream.",
     "I know 121 things, and I'll brag about all of them. Everything else, I say [not sure] like an adult.",
     "Smarter than a villager. Dumber than whoever added the phantom."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -644,7 +677,8 @@
     "I keep a log of every question I can't answer. It's on your computer, so it's your secret, not mine.",
     "Secret: I only pretend to understand 'ok'.",
     "I once watched someone ask for the price of a rank six times in a row. I don't talk about it."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -661,7 +695,8 @@
     "Fine. Slightly sad that nobody has asked me to marry them today. Oh wait.",
     "Happy. Someone just asked me how I feel instead of for a price.",
     "I'm good. A bit warm, that's the mod list doing something."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -673,7 +708,8 @@
    "answers": [
     "Thank you. Crown's in the jar, next to the compass.",
     "Slay accepted. What do you want to know about {server}?"
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -681,7 +717,8 @@
     "do you understand me",
     "do you understand"
    ],
-   "answer": "I read what you type, so yes. Keep it short and I'll do better."
+   "answer": "I read what you type, so yes. Keep it short and I'll do better.",
+   "chatter": true
   },
   {
    "keywords": [
@@ -791,7 +828,7 @@
     "can i ask you something"
    ],
    "answers": [
-    "Sure, ask away. I'm best with prices, rules, punishments and how things work in game. I can also change things for you: try \"turn off compass\" or \"remove waypoint home\".",
+    "Sure, ask away. I'm best with prices, rules, punishments and how things work in game. I can also read live info like who's online, your coords, your ping or the in-game time, and change things for you: try \"turn off compass\" or \"remove waypoint home\".",
     "Of course. What do you need? Short questions work best."
    ]
   },
@@ -805,7 +842,8 @@
    "answers": [
     "Smart enough for rules and prices. I don't think for myself, I read the guide the mod team wrote.",
     "I know my guide well. Outside of it, not so much."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -816,7 +854,8 @@
    "answers": [
     "Nope. I only run while your game is open.",
     "No, I just wait here until someone asks something."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -831,7 +870,8 @@
    "answers": [
     "I'd say the creeper. Quiet, committed, always on time.",
     "No real favorites, but I respect any block that doesn't get griefed."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -846,7 +886,8 @@
     "Fun fact: Minecraft's full release was in November 2011.",
     "Fun fact: Microsoft bought Mojang in 2014.",
     "Fun fact: a Minecraft day lasts 20 real minutes."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -857,7 +898,8 @@
    "answers": [
     "A player once built a base far from spawn and told nobody. It was never griefed. The end.",
     "Once there was a chest nobody could find. It's still there. The end."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -868,7 +910,8 @@
    "answers": [
     "What has keys but can't open locks? A crate. Or a keyboard, that works too.",
     "I'm full of holes but I still hold water. What am I? A sponge."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -883,8 +926,9 @@
    ],
    "answers": [
     "Sorry to hear that. I'm only a small bot, but I hope your day gets better. Talking to a friend or someone you trust helps too.",
-    "That sounds rough. Take a break if you need one, the server will still be here."
-   ]
+    "That sounds rough. Take a break if you need one, the server will still be here, and so will I."
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -898,7 +942,8 @@
    "answers": [
     "Understandable. Take a breath, the game will wait. If someone broke a rule, I can tell you what happens to them.",
     "That's frustrating. If it's a player issue, staff can help on the Discord: https://mineberry.org/discord"
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -914,7 +959,8 @@
    "answers": [
     "Welcome! Ask me about the rules, ranks and prices, or how to claim land and set a home. The Discord is also a good place to start: https://mineberry.org/discord",
     "Welcome to {server}. Good first steps: read the rules, then ask me how to claim land or set a home."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -922,9 +968,10 @@
     "welcome back"
    ],
    "answers": [
-    "Thanks!",
-    "Good to be here."
-   ]
+    "Thanks! Nice to be here.",
+    "Good to be here. Ask away!"
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -935,7 +982,8 @@
    "answers": [
     "Good luck!",
     "You've got this."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -945,7 +993,8 @@
    "answers": [
     "Happy birthday! Hope it's a good one.",
     "Happy birthday! Go enjoy it."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -959,7 +1008,8 @@
    "answers": [
     "Happy holidays! Hope you have a good one.",
     "Same to you!"
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -970,7 +1020,8 @@
    "answers": [
     "GG!",
     "GG, well played."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -986,7 +1037,8 @@
     "Yeah, I know.",
     "That's a lot. What happened?",
     "Rough. Tell me what's up and I'll try to help."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -1000,7 +1052,8 @@
    "answers": [
     "No worries. Ask me about rules, prices or punishments and we'll start there.",
     "That's fine. Take your time."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -1013,7 +1066,8 @@
    "answers": [
     "Okay, no problem.",
     "Alright, ask me anything else if you want."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -1027,7 +1081,8 @@
    "answers": [
     "Take your time.",
     "Sure, I'll be here."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -1036,7 +1091,8 @@
    "answers": [
     "Alright. Careful, some ranks stop the AFK kick, others don't.",
     "Okay. I'll be here."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -1048,7 +1104,8 @@
    "answers": [
     "Only until you close the game. I don't keep anything after that, and nothing leaves your computer.",
     "Just this session. Close the game and I forget, and nothing is sent online."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -1108,7 +1165,8 @@
    "answers": [
     "I'll skip the singing, but here's a short one: Dig down, build up, don't grief, and follow the rules.",
     "Roses are red, creepers are green, read the rules and you'll stay clean."
-   ]
+   ],
+   "chatter": true
   },
   {
    "keywords": [
@@ -1373,7 +1431,8 @@
     "Try a new gamemode, start a feud with a neighbour, or build a very ugly dirt house and defend it with your life.",
     "Pick a gamemode you've never played and be bad at it on purpose. It builds character."
    ],
-   "title": "bored"
+   "title": "bored",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1385,7 +1444,8 @@
     "Night! Log out safely, use Safe Logout, and see you tomorrow.",
     "Sweet dreams. I'll be here, staring at a text box."
    ],
-   "title": "good night"
+   "title": "good night",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1394,11 +1454,11 @@
    ],
    "answers": [
     "Anytime!",
-    "You're welcome. I accept payment in compliments.",
-    "No problem. Come back when you forget it all.",
-    "Happy to help. That's literally my whole personality."
+    "You're welcome.",
+    "Happy to help."
    ],
-   "title": "thanks"
+   "title": "thanks",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1413,7 +1473,8 @@
     "That sounds rough. I can't fix it, but I can listen to you for a minute. And if you want a joke after, ask me.",
     "I'm sorry you're having a bad one. Take a break, drink some water, and come back whenever. I'll be here."
    ],
-   "title": "cheer up"
+   "title": "cheer up",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1427,7 +1488,8 @@
     "You read the rules last? Respect, honestly. But no, I won't roast you. I'm too nice. And too small.",
     "Your build is great. For a dirt hut. Fine, I'll stop."
    ],
-   "title": "roast"
+   "title": "roast",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1444,7 +1506,8 @@
     "Both are great, and I'd never pick. Probably. Ask the Discord to settle it.",
     "The best server is the one where your friends are. The second best has better store prices."
    ],
-   "title": "which server"
+   "title": "which server",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1460,7 +1523,8 @@
     "Different talents. It writes essays, I write one-liners about store prices. I like my niche.",
     "I'm a small bot with a guide. I stay in my lane and the lane is spotless."
    ],
-   "title": "better than chatgpt"
+   "title": "better than chatgpt",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1477,7 +1541,8 @@
     "*does a tiny dance with the typing dots* ... ... ...",
     "I could sing, but I'd run into copyright strikes. I'll hum. Mmmm. There."
    ],
-   "title": "dance"
+   "title": "dance",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1492,7 +1557,8 @@
     "To collect enough diamonds that you can finally stop collecting diamonds. We're not there yet.",
     "Build, explore, be kind in chat. And please read the rules."
    ],
-   "title": "meaning of life"
+   "title": "meaning of life",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1508,7 +1574,8 @@
     "Not sentient, just well-written. The mod team did a great job.",
     "I think, therefore I match keywords. That's close enough."
    ],
-   "title": "alive"
+   "title": "alive",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1522,7 +1589,8 @@
     "Probably the typewriter effect. We spend a lot of time together.",
     "Whoever types 'thanks' at the end. You know who you are."
    ],
-   "title": "best friend"
+   "title": "best friend",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1535,7 +1603,8 @@
     "Why was the enderman so good at hide and seek? He kept teleporting out of the conversation.",
     "I asked a villager for a discount. He said 'hrmmm'. I think that's a no."
    ],
-   "title": "funny"
+   "title": "funny",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1550,7 +1619,8 @@
     "Yes. Friends: ask me anything and I'll try my best. Enemies: ask me for rank discounts.",
     "We're friends now. This is binding. No take-backs."
    ],
-   "title": "friends"
+   "title": "friends",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1568,7 +1638,8 @@
     "Fair. I'll go stare at the wall. You know where I am.",
     "Harsh. But I forgive you. I'll be here when you need prices."
    ],
-   "title": "hate"
+   "title": "hate",
+   "chatter": true
   },
   {
    "keywords": [
@@ -1586,7 +1657,67 @@
     "Aw. You're my favourite human in this chat right now. Don't tell the others.",
     "Thank you! I accept compliments, high-fives and well-formed questions."
    ],
-   "title": "praise"
+   "title": "praise",
+   "chatter": true
+  },
+  {
+   "keywords": [
+    "nice to meet you",
+    "pleased to meet you",
+    "good to meet you",
+    "meet you",
+    "to meet you",
+    "meeting you"
+   ],
+   "answers": [
+    "Nice to meet you too! What can I help with?",
+    "Likewise! Ask me anything about {server}."
+   ],
+   "chatter": true
+  },
+  {
+   "keywords": [
+    "what are you doing",
+    "whatcha doing",
+    "what u doing",
+    "wyd"
+   ],
+   "answers": [
+    "Standing very still inside a jar, waiting for a good question. You?",
+    "Reading my own guide again. It's a page-turner."
+   ],
+   "chatter": true
+  },
+  {
+   "keywords": [
+    "im back",
+    "i'm back",
+    "back again"
+   ],
+   "answers": [
+    "Welcome back! What do you need?",
+    "Hey, you're back. What can I do?"
+   ],
+   "chatter": true
+  },
+  {
+   "keywords": [
+    "what is minepeak",
+    "whats minepeak",
+    "tell me about minepeak",
+    "minepeak server",
+    "explain minepeak"
+   ],
+   "title": "what minepeak is",
+   "answers": [
+    "MinePeak is the other server this mod supports, next to MineBerry. My MinePeak guide is still being written, but the live answers (who's online, your coords, health, in-game time) work there too. Use the MinePeak Discord or website for its address and rules.",
+    "MinePeak is a separate server from MineBerry. Pick the MinePeak guide in the Aerion tab (or say \"make minepeak my default\") and I'll answer with what I have there; the live game info works already."
+   ]
   }
+ ],
+ "chatNudges": [
+  "Tiny reminder: I'm a server guide, not a chat buddy. Ask me about prices, rules, punishments, who's online or your coords and I'm actually useful.",
+  "I can do small talk, but you'll get way more out of me with a real question. Try \"who's online\" or \"how much is Legend\".",
+  "I'm built for quick answers, not long chats. Save the banter for the server chat and ask me something I can look up."
  ]
 }

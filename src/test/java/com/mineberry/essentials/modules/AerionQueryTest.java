@@ -48,6 +48,50 @@ class AerionQueryTest {
         assertEquals(Optional.empty(), AerionQuery.parse(null));
     }
 
+    @Test void liveServerQuestions() {
+        assertEquals(Kind.PLAYER_COUNT, q("how many players are online").kind());
+        assertEquals(Kind.PLAYER_COUNT, q("player count").kind());
+        assertEquals(Kind.PLAYER_COUNT, q("is the server full").kind());
+        assertEquals(Kind.PLAYER_LIST, q("who is online").kind());
+        assertEquals(Kind.PLAYER_LIST, q("who's playing").kind());
+        assertEquals(Kind.PLAYER_LIST, q("list players").kind());
+        assertEquals(Kind.PLAYER_COUNT, q("is it busy").kind());
+        assertEquals(Kind.PLAYER_COUNT, q("am i alone").kind());
+        assertEquals(Kind.PLAYER_COUNT, q("anyone online").kind());
+        assertEquals(Kind.NEARBY_PLAYERS, q("how many players are near me").kind());
+        assertEquals(Kind.SERVER_INFO, q("which server am i on").kind());
+        assertEquals(Kind.WORLD_TIME, q("what time is it in game").kind());
+        assertEquals(Kind.WORLD_TIME, q("is it night").kind());
+        assertEquals(Kind.WORLD_TIME, q("how long until night").kind());
+        assertEquals(Kind.VITALS, q("whats my health").kind());
+        assertEquals(Kind.VITALS, q("how much health do i have").kind());
+        assertEquals(Kind.VITALS, q("what level am i").kind());
+        assertEquals(Kind.SELF_STATUS, q("how am i doing").kind());
+        assertEquals(Kind.SELF_STATUS, q("am i ok").kind());
+        assertEquals(Kind.SELF_STATUS, q("my status").kind());
+        assertEquals(Kind.HELD_ITEM, q("what am i holding").kind());
+        assertEquals(Kind.HELD_ITEM, q("whats in my hand").kind());
+        assertEquals(Kind.ARMOR, q("what armor am i wearing").kind());
+        assertEquals(Kind.ARMOR, q("my armor").kind());
+        assertEquals(Kind.BIOME_WEATHER, q("what biome am i in").kind());
+        assertEquals(Kind.BIOME_WEATHER, q("is it raining").kind());
+    }
+
+    @Test void liveQuestionsDoNotStealGuideQuestions() {
+        assertTrue(AerionQuery.parse("what time is it").isEmpty());
+        assertTrue(AerionQuery.parse("what is the server ip").isEmpty());
+        assertTrue(AerionQuery.parse("how much health does a zombie have").isEmpty());
+        assertTrue(AerionQuery.parse("how many people can be in a party").isEmpty());
+        assertTrue(AerionQuery.parse("im busy").isEmpty());
+        assertTrue(AerionQuery.parse("what armor is best").isEmpty());
+        assertTrue(AerionQuery.parse("am i ok to pvp here").isEmpty());
+        assertTrue(AerionQuery.parse("am i ok with xray").isEmpty());
+        assertTrue(AerionQuery.parse("what should i hold").isEmpty());
+        assertTrue(AerionQuery.parse("what armor should i wear").isEmpty());
+        assertTrue(AerionQuery.parse("who is the best player").isEmpty());
+        assertTrue(AerionQuery.parse("how does weather work").isEmpty());
+    }
+
     @Test void compassDirections() {
         assertEquals("north", AerionQuery.compass(0, -10));
         assertEquals("east", AerionQuery.compass(10, 0));

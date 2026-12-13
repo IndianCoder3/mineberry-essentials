@@ -72,7 +72,7 @@ public final class AerionBrain {
     /** A quick-question button: the short label on it and the full question it asks. */
     public record Suggestion(String label, String ask) {}
 
-    private record Entry(String title, List<List<String>> phrases, List<String> answers, String then, boolean chatty, boolean victim) {}
+    private record Entry(String title, List<List<String>> phrases, List<String> answers, String then, boolean chatty, boolean chatter, boolean victim) {}
     private record Punishment(String name, String value, List<List<String>> phrases) {}
     private record Item(String server, String type, String name, String price, Set<String> keys) {}
     private record Hit(Punishment punishment, int start, int len) {}
@@ -181,8 +181,20 @@ public final class AerionBrain {
     private static final List<String> NOPES = List.of("Nope. ", "Not allowed. ", "Short answer: no. ");
     private static final List<String> NO_IDEA = List.of("I don't have anything on {topic} yet.");
 
+    /**
+     * Where Aerion says "I'm a guide, not a chat buddy". Said after this many small-talk messages in a row: the guide is
+     * for questions, and a friendly reminder keeps the conversation useful without nagging on every "hi".
+     */
+    private static final int CHATTER_LIMIT = 3;
+    private static final List<String> DEFAULT_NUDGES = List.of(
+            "Small reminder: I'm a server guide, not a chat buddy. Prices, rules, punishments, who's online, your coords: that's where I'm useful.",
+            "I'll happily say hi, but I'm built for quick answers. Save the small talk for the server chat and ask me something real.",
+            "Just so you know, I'm best with MineBerry questions. Ask me about ranks, rules, punishments or what's going on in game.");
+
     private final String server, greeting, clarify, storeNote;
     private final List<String> fallbacks = new ArrayList<>();
+    /** Things Aerion says after a run of small talk, so the guide does not turn into a chat room. */
+    private final List<String> nudges = new ArrayList<>();
     private final boolean ready;
     private final List<Suggestion> suggestions = new ArrayList<>();
     private final List<Entry> entries = new ArrayList<>();
@@ -271,6 +283,7 @@ public final class AerionBrain {
     }
 
     private AerionBrain(JsonObject root) {
+        nudges.addAll(DEFAULT_NUDGES);
         server = string(root, "server", "Server");
         greeting = string(root, "greeting", "Hi, I'm Aerion. Ask me a question.");
         clarify = string(root, "clarify", "Which game mode do you mean?");
@@ -326,6 +339,12 @@ public final class AerionBrain {
 
     /** The small talk shared by every server. Added after the server's own entries, so those win a tie. */
     private void addCommon(JsonObject root) {
+        List<String> own = new ArrayList<>();
+        for (JsonElement e : array(root, "chatNudges")) own.add(e.getAsString());
+        if (!own.isEmpty()) {   // a guide can word the reminder in its own voice
+            nudges.clear();
+            nudges.addAll(own);
+        }
         addEntries(root, true);
     }
 
@@ -339,7 +358,8 @@ public final class AerionBrain {
             if (answers.isEmpty()) answers.add("");
             String title = string(o, "title", keywords.size() > 0 ? keywords.get(0).getAsString() : "");
             boolean victim = o.has("victim") && o.get("victim").getAsBoolean();
-            entries.add(new Entry(title, phrases(keywords), answers, string(o, "then", null), chatty, victim));
+            boolean chatter = o.has("chatter") && o.get("chatter").getAsBoolean();
+            entries.add(new Entry(title, phrases(keywords), answers, string(o, "then", null), chatty, chatter, victim));
         }
     }
 
@@ -434,6 +454,8 @@ public final class AerionBrain {
         private String lastPlayer;              // what the last command was built for, so a follow-up keeps it
         private String lastCode = "";
         private String pendingThen, name, lastReply;
+        private boolean lastChatter;            // true when the last answer was pure small talk (not a guide topic)
+        private int chatterRun;                 // small-talk messages in a row, for the "I'm a guide" reminder
         private String lastRank;        // the rank talked about last, so "what does it give" knows which
         private String lastEntryText;   // the last topic answered, so "how many can i have" or "what do i do" can go back to it
         private List<String> lastSubject;   // the thing the last punishment or rule was about, so "is it bannable?" knows what "it" is
@@ -455,6 +477,8 @@ public final class AerionBrain {
             lastRank = null;
             lastEntryText = null;
             lastSubject = null;
+            lastChatter = false;
+            chatterRun = 0;
         }
 
         /** True when the last answer was "I don't know". */
@@ -478,20 +502,37 @@ public final class AerionBrain {
                 if (parts.size() >= 2 && parts.size() <= 3) {
                     List<String> answers = new ArrayList<>();
                     int missed = 0;
+                    boolean allChatter = true;
                     for (String part : parts) {
                         String a = one(part);
                         if (unknown) missed++; else answers.add(a);
+                        if (!lastChatter) allChatter = false;
                     }
                     if (!answers.isEmpty()) {
                         String joined = String.join("\n\n", answers);
                         if (missed > 0) joined += "\n\nI didn't get the other part, though.";
                         unknown = false;
                         lastReply = joined;
-                        return joined;
+                        return chatterAware(joined, allChatter && missed == 0);
                     }
                 }
             }
-            return one(question);
+            String reply = one(question);
+            return chatterAware(reply, lastChatter);
+        }
+
+        /**
+         * A run of pure small talk earns a friendly reminder that Aerion is a server guide, not a chat buddy. A real
+         * question in between resets the run, so the reminder never lands on a useful answer.
+         */
+        private String chatterAware(String reply, boolean chatter) {
+            if (!chatter) {
+                chatterRun = 0;
+                return reply;
+            }
+            if (++chatterRun < CHATTER_LIMIT || nudges.isEmpty()) return reply;
+            chatterRun = 0;
+            return reply + "\n\n" + pick("nudge", nudges);
         }
 
         /** One question or message. */
@@ -505,6 +546,7 @@ public final class AerionBrain {
 
         private String answerOne(String question) {
             repeating = false;
+            lastChatter = false;
             List<String> asks = pendingSuggest;
             pendingSuggest = null;
             String spoken = question == null ? null : question.replace("+", " plus ");
@@ -533,10 +575,12 @@ public final class AerionBrain {
             Matcher who = NAME.matcher(question);
             if (who.find()) {
                 name = who.group(1);
+                lastChatter = false;   // setting a name is a real setup, not small talk, so the reminder stays away
                 return pick("name", List.of("Nice to meet you, " + name + ".", "Hey " + name + ", good to meet you."));
             }
             if (raw.contains(stem("name")) && raw.contains("my") && (raw.contains("what") || raw.contains("who") || raw.contains("remember"))
                     || indexOf(raw, List.of("who", "am", "i")) >= 0) {
+                lastChatter = false;   // a name question is still a real question
                 return name != null ? "You're " + name + "." : "You haven't told me. Say \"call me\" and a name, and I'll remember it until the game closes.";
             }
             if (raw.equals(List.of("again")) || raw.equals(List.of("repeat")) || indexOf(raw, List.of("say", "that", "again")) >= 0
@@ -831,6 +875,7 @@ public final class AerionBrain {
                 List<Closest> near = closest(t, 2);
                 if (!near.isEmpty()) return notSure(near);
             }
+            if (e.chatty() && e.chatter()) c.lastChatter = true;   // pure small talk, so the guide can remind you what it is for
             return new Reply(fill(c.pick("e" + best, e.answers())), e.chatty() ? Kind.SMALL : Kind.ENTRY, e.then());
         }
         return unknown(c, t);

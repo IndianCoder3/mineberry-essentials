@@ -8,6 +8,10 @@ import com.mineberry.essentials.modules.AerionIntents.Intent;
 import com.mineberry.essentials.modules.AerionIntents.Item;
 import com.mineberry.essentials.modules.WaypointsModule;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -433,6 +437,19 @@ public final class AerionActions {
                 : dim.equals("minecraft:overworld") ? "the Overworld" : WaypointsModule.shortDimension(dim);
     }
 
+    /** "4 minutes" from game ticks, never "0 minutes". */
+    private static String minutes(long ticks) {
+        long m = Math.max(1, Math.round(ticks / 20.0 / 60.0));
+        return m + (m == 1 ? " minute" : " minutes");
+    }
+
+    /** The biome as the player sees it: the translated name, or a readable id when the biome has no translation. */
+    private static String biomeName(String id) {
+        String key = HudFormat.biomeLangKey(id);
+        String translated = Component.translatable(key).getString();
+        return translated.equals(key) ? HudFormat.pretty(id) : translated;
+    }
+
     private static String describe(Minecraft mc, Config.Waypoint wp) {
         double dx = wp.x + 0.5 - mc.player.getX(), dz = wp.z + 0.5 - mc.player.getZ();
         return wp.name + " (" + wp.x + ", " + wp.y + ", " + wp.z + ") is " + WaypointsModule.formatDistance(WaypointsModule.distanceTo(mc, wp))
@@ -466,6 +483,105 @@ public final class AerionActions {
                 if (!inWorld) return Optional.of("You're not in a world right now.");
                 return Optional.of("You're at " + (int) Math.floor(mc.player.getX()) + ", " + (int) Math.floor(mc.player.getY()) + ", "
                         + (int) Math.floor(mc.player.getZ()) + " in " + where(mc) + ".");
+            case PLAYER_COUNT: {
+                if (mc.getConnection() == null) return Optional.of("Join a server first and I'll count who's online.");
+                int online = mc.getConnection().getOnlinePlayers().size();
+                boolean self = mc.player != null && mc.getConnection().getPlayerInfo(mc.player.getUUID()) != null;
+                String count = online == 1 ? "1 player is" : online + " players are";
+                String mood = online >= 80 ? " Busy server!" : online <= 3 ? " Quiet one." : "";
+                return Optional.of(count + " online right now" + (self ? " (you included)" : "") + "." + mood);
+            }
+            case PLAYER_LIST: {
+                if (mc.getConnection() == null) return Optional.of("Join a server first and I'll tell you who's online.");
+                List<String> names = new ArrayList<>();
+                for (var info : mc.getConnection().getOnlinePlayers()) names.add(info.getProfile().name());
+                if (names.isEmpty()) return Optional.of("I can't see anyone in the tab list right now.");
+                names.sort(String.CASE_INSENSITIVE_ORDER);
+                int shown = Math.min(20, names.size());
+                String list = String.join(", ", names.subList(0, shown));
+                String more = names.size() > shown ? " and " + (names.size() - shown) + " more" : "";
+                return Optional.of(names.size() + " online: " + list + more + ".");
+            }
+            case NEARBY_PLAYERS: {
+                if (!inWorld) return Optional.of("Join a world first, then I can see who is around you.");
+                List<String> close = new ArrayList<>();
+                for (var other : mc.level.players()) {
+                    if (other == mc.player) continue;
+                    double d = other.distanceTo(mc.player);
+                    if (d <= 64) close.add(other.getName().getString() + " (" + (int) d + " blocks)");
+                }
+                if (close.isEmpty()) return Optional.of("Nobody else within 64 blocks right now. Peace and quiet.");
+                int shown = Math.min(6, close.size());
+                String list = String.join(", ", close.subList(0, shown));
+                return Optional.of((close.size() == 1 ? "1 player" : close.size() + " players") + " within 64 blocks: "
+                        + list + (close.size() > shown ? ", and " + (close.size() - shown) + " more" : "") + ".");
+            }
+            case SERVER_INFO: {
+                ServerData data = mc.getCurrentServer();
+                if (data == null) return Optional.of("You're in single-player right now. Join MineBerry and ask me again.");
+                return Optional.of("You're on " + data.name + " (" + data.ip + ").");
+            }
+            case WORLD_TIME: {
+                if (!inWorld) return Optional.of("Join a world first, then I can read the in-game clock.");
+                if (!mc.level.dimension().equals(Level.OVERWORLD)) {
+                    return Optional.of("You're in " + where(mc) + ", where the sun never rises or sets. No day or night to report.");
+                }
+                long ticks = Math.floorMod(mc.level.getDefaultClockTime(), 24000L);
+                StringBuilder sb = new StringBuilder("It's ").append(HudFormat.clock(ticks)).append(" in game (").append(HudFormat.phase(ticks)).append(").");
+                if (ticks < 12000) sb.append(" Night falls in about ").append(minutes(13000 - ticks)).append('.');
+                else if (ticks < 13000) sb.append(" Dusk right now, night is nearly here.");
+                else if (ticks < 23000) sb.append(" Sunrise is in about ").append(minutes(24000 - ticks)).append('.');
+                else sb.append(" Dawn right now, the sun is almost up.");
+                return Optional.of(sb.toString());
+            }
+            case VITALS: {
+                if (!inWorld) return Optional.of("Join a world first, then I can read your health.");
+                return Optional.of("Health: " + Math.round(mc.player.getHealth()) + "/" + Math.round(mc.player.getMaxHealth())
+                        + ". Hunger: " + mc.player.getFoodData().getFoodLevel() + "/20."
+                        + " Armor: " + mc.player.getArmorValue() + ". XP level: " + mc.player.experienceLevel + ".");
+            }
+            case SELF_STATUS: {
+                if (!inWorld) return Optional.of("Join a world first, then I can check on you.");
+                int health = Math.round(mc.player.getHealth());
+                int max = Math.round(mc.player.getMaxHealth());
+                int food = mc.player.getFoodData().getFoodLevel();
+                Integer ping = latency(mc);
+                StringBuilder b = new StringBuilder("You're at " + health + "/" + max + " health, " + food + "/20 hunger and XP level "
+                        + mc.player.experienceLevel);
+                if (ping != null) b.append(", with ").append(ping).append(" ms ping");
+                b.append(". ");
+                if (health <= max / 3) b.append("That's rough. Eat something, heal up and get somewhere safe.");
+                else if (food <= 6) b.append("You're hungry, so eat before you fight.");
+                else if (health < max) b.append("Not full health, but you're fine.");
+                else b.append("You're in good shape.");
+                return Optional.of(b.toString());
+            }
+            case HELD_ITEM: {
+                if (!inWorld) return Optional.of("Join a world first, then I can see what you're holding.");
+                var stack = mc.player.getMainHandItem();
+                if (stack.isEmpty()) return Optional.of("Your main hand is empty.");
+                String name = stack.getHoverName().getString();
+                String count = stack.getCount() > 1 ? " x" + stack.getCount() : "";
+                return Optional.of("You're holding " + name + count + ".");
+            }
+            case ARMOR: {
+                if (!inWorld) return Optional.of("Join a world first, then I can see your armor.");
+                List<String> worn = new ArrayList<>();
+                for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+                    var stack = mc.player.getItemBySlot(slot);
+                    if (!stack.isEmpty()) worn.add(stack.getHoverName().getString());
+                }
+                if (worn.isEmpty()) return Optional.of("You're not wearing any armor right now.");
+                return Optional.of("You're wearing " + String.join(", ", worn) + ".");
+            }
+            case BIOME_WEATHER: {
+                if (!inWorld) return Optional.of("Join a world first, then I can tell you where you are.");
+                String id = mc.level.getBiome(mc.player.blockPosition()).unwrapKey()
+                        .map(Object::toString).map(HudFormat::keyId).orElse("");
+                String biome = id.isEmpty() ? "an unknown biome" : biomeName(id);
+                String weather = mc.level.isThundering() ? "There's a thunderstorm." : mc.level.isRaining() ? "It's raining." : "The weather is clear.";
+                return Optional.of("You're in " + biome + ". " + weather);
+            }
             case NEAREST: {
                 if (!inWorld) return Optional.of("Join a world first, then I can tell which waypoint is nearest.");
                 String dim = WaypointsModule.dimensionId(mc);

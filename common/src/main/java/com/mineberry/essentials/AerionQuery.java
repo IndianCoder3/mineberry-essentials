@@ -25,7 +25,27 @@ public final class AerionQuery {
         /** "what version are you", "which version of the mod do I have" */
         MOD_VERSION,
         /** "is there a new version", "am I up to date", "check for updates" */
-        MOD_UPDATE
+        MOD_UPDATE,
+        /** "how many players are online", "player count", "is the server full" */
+        PLAYER_COUNT,
+        /** "who's online", "list the players", "who is playing" */
+        PLAYER_LIST,
+        /** "how many players are near me", "who is around me" */
+        NEARBY_PLAYERS,
+        /** "which server am I on", "what's the current server address" */
+        SERVER_INFO,
+        /** "what time is it in game", "is it night", "how long until night" */
+        WORLD_TIME,
+        /** "what's my health", "my hunger", "what level am I" */
+        VITALS,
+        /** "how am I doing", "am I ok", "my status": health, hunger, XP and ping in one line with a verdict */
+        SELF_STATUS,
+        /** "what am I holding", "what's in my hand" */
+        HELD_ITEM,
+        /** "what armor am I wearing", "my armor" */
+        ARMOR,
+        /** "what biome am I in", "is it raining" */
+        BIOME_WEATHER
     }
 
     /** {@code target} is what the player named for DISTANCE (a waypoint) or STATE (a module), empty otherwise. */
@@ -63,6 +83,8 @@ public final class AerionQuery {
                 && Set.of("showing", "enabled", "visible", "on", "off", "hidden", "disabled").stream().noneMatch(t::contains)) {
             return Optional.of(new Query(Kind.PING, ""));
         }
+        Optional<Query> live = liveQuery(t);
+        if (live.isPresent()) return live;
         // "which dimension am i in", "what world am i in"
         if ((t.contains("dimension") || t.contains("realm")) && ((t.contains("am") && t.contains("i")) || t.contains("my") || t.contains("current"))) {
             return Optional.of(new Query(Kind.WHERE_AM_I, ""));
@@ -103,6 +125,104 @@ public final class AerionQuery {
             target.append(w);
         }
         return target.length() == 0 ? Optional.empty() : Optional.of(new Query(Kind.DISTANCE, target.toString()));
+    }
+
+    /**
+     * Questions that only the running game can answer: who is online, where you are, what time it is in the world,
+     * your health, the biome and the weather. Kept here (no Minecraft classes) so the wording rules can be tested;
+     * {@code AerionActions} fills in the real values.
+     *
+     * Deliberately conservative: "how many people fit in a party" is a guide question, so a player count needs a
+     * word that really means the server is full or busy ("online", "playing", "server", "count").
+     */
+    private static Optional<Query> liveQuery(List<String> t) {
+        boolean players = t.contains("player") || t.contains("players") || t.contains("people") || t.contains("population");
+        boolean online = t.contains("online") || t.contains("playing") || t.contains("connected");
+        boolean onServer = online || (t.contains("server") && t.contains("on"));
+        boolean many = t.contains("many") || t.contains("count") || t.contains("number");
+        boolean who = t.contains("who") || t.contains("whos");
+        boolean near = t.contains("near") || t.contains("nearby") || t.contains("around") || t.contains("close");
+        boolean playerPlural = t.contains("players") || t.contains("people");
+
+        // "how many players are near me", "who is around me"
+        if (players && near && (many || who)) return Optional.of(new Query(Kind.NEARBY_PLAYERS, ""));
+
+        // "who's online", "who is playing", "who is on the server", "list players"
+        if ((who || t.contains("list"))
+                && (online || (t.contains("server") && t.contains("on")) || (playerPlural && (who || t.contains("list"))))) {
+            return Optional.of(new Query(Kind.PLAYER_LIST, ""));
+        }
+
+        // "how many players are online", "player count", "is the server full", "is it busy", "am i alone"
+        if ((many || t.contains("count")) && (players || online) && (onServer || t.contains("count"))) {
+            return Optional.of(new Query(Kind.PLAYER_COUNT, ""));
+        }
+        if (t.contains("full") && t.contains("server")) return Optional.of(new Query(Kind.PLAYER_COUNT, ""));
+        if (t.contains("busy") && (t.contains("it") || t.contains("server") || t.contains("how") || t.contains("is"))) {
+            return Optional.of(new Query(Kind.PLAYER_COUNT, ""));
+        }
+        if (t.contains("alone") && (t.contains("am") || t.contains("server") || t.contains("anyone"))) {
+            return Optional.of(new Query(Kind.PLAYER_COUNT, ""));
+        }
+        if (online && (t.contains("anyone") || t.contains("anybody") || t.contains("someone"))) {
+            return Optional.of(new Query(Kind.PLAYER_COUNT, ""));
+        }
+        if (t.contains("population") && (t.contains("server") || t.contains("how"))) {
+            return Optional.of(new Query(Kind.PLAYER_COUNT, ""));
+        }
+
+        // "which server am i on", "what's the current server"
+        if (t.contains("server") && ((t.contains("am") && t.contains("i")) || t.contains("current") || t.contains("address"))) {
+            return Optional.of(new Query(Kind.SERVER_INFO, ""));
+        }
+
+        // "what time is it in game", "is it night", "how long until night", "what day is it in game"
+        boolean timeWord = t.contains("time") || t.contains("night") || t.contains("day") || t.contains("dusk") || t.contains("dawn");
+        boolean game = t.contains("game") || t.contains("minecraft") || t.contains("mc") || t.contains("server") || t.contains("world");
+        boolean until = t.contains("until") || t.contains("till") || t.contains("left");
+        boolean isIt = t.contains("is") && t.contains("it")
+                && (t.contains("night") || t.contains("day") || t.contains("dusk") || t.contains("dawn"));
+        if (timeWord && (game || until || isIt)) {
+            return Optional.of(new Query(Kind.WORLD_TIME, ""));
+        }
+
+        // "what's my health", "how much health do i have", "my hunger", "what level am i"
+        boolean mine = t.contains("my") || (t.contains("do") && t.contains("i")) || (t.contains("am") && t.contains("i"));
+        if (mine && (t.contains("health") || t.contains("hp") || t.contains("hearts"))) return Optional.of(new Query(Kind.VITALS, ""));
+        if (mine && (t.contains("hunger") || t.contains("food"))) return Optional.of(new Query(Kind.VITALS, ""));
+        if (mine && (t.contains("xp") || t.contains("experience")) && t.contains("level")) return Optional.of(new Query(Kind.VITALS, ""));
+        if (t.contains("level") && t.contains("am") && t.contains("i")) return Optional.of(new Query(Kind.VITALS, ""));
+
+        // "how am i doing", "am i ok", "my status": one summary with a verdict, not a guide question
+        if (mine && (t.contains("doing") || ((t.contains("ok") || t.contains("okay")) && !t.contains("to") && t.size() <= 4))) {
+            return Optional.of(new Query(Kind.SELF_STATUS, ""));
+        }
+        if (t.contains("status") && t.contains("my")) return Optional.of(new Query(Kind.SELF_STATUS, ""));
+
+        // "what am i holding", "what's in my hand": "what should i hold" is advice, not the hand slot
+        if (t.contains("holding") || (t.contains("hand") && mine)) {
+            return Optional.of(new Query(Kind.HELD_ITEM, ""));
+        }
+
+        // "what armor am i wearing", "my armor", "what helmet do i have"
+        boolean armorWord = t.contains("armor") || t.contains("armour") || t.contains("helmet") || t.contains("chestplate")
+                || t.contains("leggings") || t.contains("boots");
+        boolean wearing = t.contains("wearing") || (t.contains("wear") && mine);
+        if (armorWord && (mine || wearing)) {
+            return Optional.of(new Query(Kind.ARMOR, ""));
+        }
+
+        // "what biome am i in", "what's the weather", "is it raining", "will it snow"
+        if (t.contains("biome") && mine) return Optional.of(new Query(Kind.BIOME_WEATHER, ""));
+        boolean weatherAsk = t.contains("weather")
+                && (t.contains("the") || t.contains("what") || t.contains("whats") || t.contains("hows") || t.contains("is"));
+        boolean rainAsk = (t.contains("raining") || t.contains("rain") || t.contains("thundering") || t.contains("snowing") || t.contains("snow"))
+                && (t.contains("is") || t.contains("it") || t.contains("the") || t.contains("what") || t.contains("will"));
+        if (weatherAsk || rainAsk) {
+            return Optional.of(new Query(Kind.BIOME_WEATHER, ""));
+        }
+
+        return Optional.empty();
     }
 
     private static final Set<String> MOD_WORDS = Set.of("mod", "mods", "mineberry", "essentials", "aerion", "you", "ur", "your", "yours", "this");

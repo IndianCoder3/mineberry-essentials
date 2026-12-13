@@ -2,7 +2,7 @@
  "server": "MineBerry",
  "ready": true,
  "storeNote": "Prices are in USD and may change, check store.mineberry.org for the current ones.",
- "greeting": "Hey, I'm Aerion, the MineBerry guide. Ask me about store prices, rules or punishments, tap one of the buttons below, or just chat.",
+ "greeting": "Hey, I'm Aerion, your MineBerry sidekick. Quick answers are my thing, so keep the small talk for the server chat and ask me real questions: prices, rules, punishments, who's online, your coords or the server stats. The buttons below are a good start.",
  "fallback": "I don't have anything on {topic} in my guide, and I'd rather not guess. I'm solid on store prices, rules, punishments, commands and The Council, and I can help with the MineBerry Essentials mod and Minecraft basics. For the rest, staff can help on the Discord: https://mineberry.org/discord",
  "clarify": "Which game mode do you mean? Survival, Anarchy, OPSurvival or Minigames.",
  "suggestions": [
@@ -23,8 +23,8 @@
    "ask": "What is the server IP?"
   },
   {
-   "label": "Refunds",
-   "ask": "Can I get a refund?"
+   "label": "Who's online?",
+   "ask": "Who is online?"
   }
  ],
  "entries": [
@@ -40,14 +40,20 @@
     "how to use you"
    ],
    "answers": [
-    "I can help with:\n- Store prices: ranks, rank upgrades, crate keys, coins and Grant Reset for Survival, Anarchy, OPSurvival and Minigames\n- Rules: chat, account, hacking, voting, alt accounts, payment and donator rules\n- Punishments: ask \"punishment for tp killing\", \"what happens if I use xray\" and so on\n- The mod: how to use MineBerry Essentials (keys, Freelook, waypoints, Safe Logout, screenshots...), try \"what keybinds are there\"\n- Minecraft basics: recipes, where to find ores and structures, mobs, trading, farming and enchanting\n- Extras: compare ranks (\"legend vs hero\"), add prices up (\"legend + avenger\"), quick math and the time",
-    "Mostly these things:\n- Prices for ranks, upgrades, crate keys, coins and Grant Reset (Survival, Anarchy, OPSurvival, Minigames)\n- The rules: chat, account, hacking, voting, alts, payment, donator\n- Punishments: ask \"what happens if I use xray\" or \"punishment for tp killing\"\n- The mod: how to use MineBerry Essentials, like \"how do I use freelook\" or \"what keybinds are there\"\n- Minecraft basics: recipes, ores, mobs, trading, farming, enchanting\n\nYou can also just chat. I'll follow along, so \"and on anarchy?\" works after a price question. I can also compare two ranks (\"legend vs hero\"), add prices up (\"legend + avenger\"), do quick math and tell the time."
+    "I can help with:\n- Store prices: ranks, rank upgrades, crate keys, coins and Grant Reset for Survival, Anarchy, OPSurvival and Minigames\n- Rules: chat, account, hacking, voting, alt accounts, payment and donator rules\n- Punishments: ask \"punishment for tp killing\", \"what happens if I use xray\" and so on\n- The mod: how to use MineBerry Essentials (keys, Freelook, waypoints, Safe Logout, screenshots...), try \"what keybinds are there\"\n- Live info from your game: who's online, your coords, ping, health, biome, in-game time and weather, try \"who's online\" or \"how am I doing\"\n- Minecraft basics: recipes, where to find ores and structures, mobs, trading, farming and enchanting\n- Extras: compare ranks (\"legend vs hero\"), add prices up (\"legend + avenger\"), quick math and the time",
+    "Mostly these things:\n- Prices for ranks, upgrades, crate keys, coins and Grant Reset (Survival, Anarchy, OPSurvival, Minigames)\n- The rules: chat, account, hacking, voting, alts, payment, donator\n- Punishments: ask \"what happens if I use xray\" or \"punishment for tp killing\"\n- The mod: how to use MineBerry Essentials, like \"how do I use freelook\" or \"what keybinds are there\"\n- Minecraft basics: recipes, ores, mobs, trading, farming, enchanting\n- Live info from your game: who's online, your coords, ping, health, biome, in-game time and weather\n\nYou can also just chat. I'll follow along, so \"and on anarchy?\" works after a price question. I can also compare two ranks (\"legend vs hero\"), add prices up (\"legend + avenger\"), do quick math and tell the time."
    ],
    "title": "what can you do"
   },
   {
    "keywords": [
-    "server ip", "server address", "what is the address", "address to join", "ip to join", "how do i get on the server", "server domain",
+    "server ip",
+    "server address",
+    "what is the address",
+    "address to join",
+    "ip to join",
+    "how do i get on the server",
+    "server domain",
     "ip address",
     "what ip",
     "the ip",
@@ -298,7 +304,15 @@
   },
   {
    "keywords": [
-    "i got scammed", "destroyed my house", "destroyed my base", "broke my build", "my base was destroyed", "stole my stuff", "stole my items", "my stuff was stolen", "somebody griefed my base",
+    "i got scammed",
+    "destroyed my house",
+    "destroyed my base",
+    "broke my build",
+    "my base was destroyed",
+    "stole my stuff",
+    "stole my items",
+    "my stuff was stolen",
+    "somebody griefed my base",
     "got scammed",
     "i was scammed",
     "someone scammed me",
@@ -324,8 +338,8 @@
    "victim": true,
    "title": "getting help from staff",
    "answers": [
-    "That's one for staff. Message them on the MineBerry Discord: https://mineberry.org/discord. If you want to know what the other player gets for it, ask me something like \"punishment for scamming players\".",
-    "Sorry that happened. Staff can look into it, contact them on the Discord: https://mineberry.org/discord. I can also tell you what a rule break gets punished with if you ask."
+    "That's one for staff. Message them on the MineBerry Discord: https://mineberry.org/discord. If you want to know what the other player gets for it, ask me something like \"punishment for scamming players\". If it was a tp kill, the Evidence Recorder can bundle the screenshots and log for you: ask \"how does the evidence recorder work\".",
+    "Sorry that happened. Staff can look into it, contact them on the Discord: https://mineberry.org/discord. I can also tell you what a rule break gets punished with if you ask. If it was a tp kill, the Evidence Recorder can bundle the screenshots and log for you: ask \"how does the evidence recorder work\"."
    ]
   },
   {
@@ -682,7 +696,16 @@
   },
   {
    "keywords": [
-    "how to claim", "stop people stealing", "stop griefers", "prevent griefing", "keep my stuff safe", "protect my chests", "protect my house", "stop theft", "lock my chests", "stop raiders",
+    "how to claim",
+    "stop people stealing",
+    "stop griefers",
+    "prevent griefing",
+    "keep my stuff safe",
+    "protect my chests",
+    "protect my house",
+    "stop theft",
+    "lock my chests",
+    "stop raiders",
     "claim land",
     "claim",
     "protect my base",
@@ -697,7 +720,14 @@
   },
   {
    "keywords": [
-    "set home", "make a home", "create a home", "save my base location", "teleport back to my base", "go back to my base", "return to my base", "home command",
+    "set home",
+    "make a home",
+    "create a home",
+    "save my base location",
+    "teleport back to my base",
+    "go back to my base",
+    "return to my base",
+    "home command",
     "sethome",
     "how to set a home",
     "set a home",
@@ -1474,7 +1504,11 @@
     "buy a rank",
     "how do i buy",
     "buy rank",
-    "buy a rank"
+    "buy a rank",
+    "how do i get a rank",
+    "how to get a rank",
+    "how do i get ranks",
+    "how to get ranks"
    ],
    "answer": "Buy at store.mineberry.org. Checkout is run by Tebex. If the payment went through but you didn't get your purchase, send your Tebex ID (it's in the emailed receipt) and username on the Discord."
   },
@@ -1484,9 +1518,38 @@
     "how many players",
     "player count",
     "how many online",
-    "who is online"
+    "who is online",
+    "how many players are online",
+    "is the server full",
+    "is it busy",
+    "am i alone",
+    "anyone online"
    ],
-   "answer": "I can't see the player count. The MineBerry website shows how many are online: mineberry.org"
+   "answer": "I can't see the player count. The MineBerry website shows how many are online: mineberry.org",
+   "answers": [
+    "I can see that from the running game: ask me \"who's online\" or \"how many players are online\" while you're on the server.",
+    "Ask me while you're in game and I'll read the tab list for you. The MineBerry website shows the count too: mineberry.org"
+   ]
+  },
+  {
+   "keywords": [
+    "what does gc do",
+    "what is gc",
+    "whats gc",
+    "what does /gc do",
+    "what is /gc",
+    "what does tps mean",
+    "what is tps",
+    "whats tps",
+    "what does uptime mean",
+    "what does gc show",
+    "gc command"
+   ],
+   "title": "server stats command",
+   "answers": [
+    "Use /gc or ask me \"server stats\": I run /gc for you and read back uptime, TPS, memory, entities and loaded chunks. /gc needs a rank the server allows, otherwise it tells you a higher rank is required.",
+    "TPS is ticks per second: 20 is perfect, anything under 20 means the server is running behind. Ask me \"server stats\" and I'll run /gc and read the numbers back for you."
+   ]
   }
  ],
  "commands": {

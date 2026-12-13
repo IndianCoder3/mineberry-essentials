@@ -1,9 +1,22 @@
 {
  "server": "MinePeak",
- "greeting": "Hey, I'm Aerion. My MinePeak guide is still empty, it's coming soon. We can chat in the meantime.",
+ "greeting": "Hey, I'm Aerion. My MinePeak guide is still being written, so don't come to me for chit-chat: ask me who's online, your coords, your ping or the server stats and I can still pull my weight.",
  "fallback": "I don't have MinePeak information yet. It is coming soon. I can already help with the MineBerry Essentials mod and Minecraft basics, like \"what keybinds are there\" or \"how do I make a furnace\".",
  "clarify": "Which game mode do you mean?",
- "suggestions": [],
+ "suggestions": [
+  {
+   "label": "Who's online?",
+   "ask": "Who is online?"
+  },
+  {
+   "label": "Server stats",
+   "ask": "Server stats"
+  },
+  {
+   "label": "What's my ping?",
+   "ask": "What's my ping?"
+  }
+ ],
  "entries": [
   {
    "keywords": [

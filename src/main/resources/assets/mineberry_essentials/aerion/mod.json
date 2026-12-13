@@ -448,7 +448,14 @@
     "testimony folder",
     "where are my evidence reports saved",
     "export evidence",
-    "tpahere abuse"
+    "tpahere abuse",
+    "where are my reports saved",
+    "where are my reports",
+    "where do reports go",
+    "where do my reports go",
+    "reports folder",
+    "report folder",
+    "evidence reports"
    ],
    "answer": "The Evidence Recorder and Abuse Alert build a staff report for you. If the server announces PvP mode right after you accept a /tpahere, a red POSSIBLE TP KILL / RG ABUSE DETECTED alert appears: press - to confirm (screenshots and the report are saved at once) or = to skip. Each incident gets screenshots, a log.txt with the time and your coordinates, and a report zip with HOW_TO_REPORT.txt, ready to attach to a ticket. The reported player's name is copied to your clipboard. Files are in your game's screenshots folder (testimony, reports and tpaheres), and Export in the Tools tab rebuilds the latest report.",
    "title": "Evidence Recorder and Abuse Alert"
